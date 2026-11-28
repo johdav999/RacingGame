@@ -101,10 +101,7 @@ chosen dependency instead of reproducing it.
 
 ## Skills and secrets
 
-The repository includes full copies of the engine, Tripo, ElevenLabs and ImageGen
-skills under `.agents/skills`. Prefer these paths for this project. They are
-versioned snapshots, not symlinks to another computer. Updates must be reviewed,
-tested and committed; the central Windows copies do not auto-sync.
+Use the [project instructions](../AGENTS.md) to choose the relevant Codex skill and the [asset guide](assets.md) for this game's provider commands and limits. The provider scripts and their offline tests ship with the repository so a clean clone can run `python scripts/dev.py check-skills` independently of the personal skill installation.
 
 Use `docs/assets.md` for provider configuration. Legacy Codex Cloud environment
 secrets are available only in setup, then removed before the agent runs. Do not

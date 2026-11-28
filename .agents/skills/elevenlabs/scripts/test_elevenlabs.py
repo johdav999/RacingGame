@@ -36,7 +36,7 @@ class SoundTests(unittest.TestCase):
         (self.root / '.gitignore').write_text('/.secrets/\n')
         self.args = argparse.Namespace(prompt='A quiet click', duration=1.5, loop=False,
                                        prompt_influence=0.3, output='assets/click.mp3')
-        self.env = patch.dict(os.environ, {'ELEVENLABS_API_KEY': 'test-only-placeholder'})
+        self.env = patch.object(os, 'environ', dict(os.environ, ELEVENLABS_API_KEY='test-only-placeholder'))
         self.env.start()
         self.addCleanup(self.env.stop)
 

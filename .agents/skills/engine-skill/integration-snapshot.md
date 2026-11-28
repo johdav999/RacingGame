@@ -1,9 +1,6 @@
----
-name: engine-skill
-description: Build and extend playable browser games using Johan's WebEngine C++20/WebAssembly engine. Use for game mechanics, levels, input, cameras, interactions, physics, assets, HUD, audio, saves and game integration in WebEngine, or engine extensions needed by those games. Applies to this repository's engine, not unrelated web game frameworks.
----
+# RacingGame engine integration snapshot
 
-# Engine Skill
+This archive preserves this checkout’s previous integration notes and linked reference revisions for offline use. Start current work with the project’s root `AGENTS.md` and its selected WebEngine source. The shared `engine-skill` is maintained through the Codex catalog.
 
 Turn game requests into playable WebEngine applications that compose existing systems. Keep game rules in application code; extract reusable mechanisms when a concrete mechanic needs them.
 

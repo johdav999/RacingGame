@@ -8,9 +8,10 @@ This repository currently contains an engine integration starter, not a finished
 - Read `README.md` and `docs/development.md`. Inspect Git status before editing.
 - The reproducible engine is the Git submodule `external/WebEngine`. Never assume
   that features in the adjacent development checkout have been published.
-- Read `.agents/skills/engine-skill/SKILL.md` for engine work, then the selected
-  engine's `architecture.md` and relevant headers. The project's selected engine
-  takes precedence over the skill's historical machine-specific default path.
+- Use the shared `engine-skill` for gameplay and integration. Check the selected
+  engine's architecture and headers. For a checkout without the personal skill,
+  use the [integration snapshot](.agents/skills/engine-skill/integration-snapshot.md).
+  Use the adjacent engine only with the explicit `--engine` override.
 - Keep race rules, tracks, car tuning and UI in this repository. Keep reusable
   engine changes in WebEngine, publish those first, then update this gitlink.
 - Do not modify/reset the adjacent engine checkout as part of routine game setup.
@@ -32,8 +33,10 @@ publishing targets; this consumer builds explicit targets into its own build tre
 
 ## Asset skills and credentials
 
-Read the repository copies of `tripo` and `elevenlabs` under `.agents/skills`.
-Read `docs/assets.md` before generation. Helpers take an explicit `--repo`.
+Use `tripo` for reference-to-model generation or segmentation, `elevenlabs`
+for effects and ambience, and `mixamo` for FBX animation retargeting.
+Follow the [asset workflow](docs/assets.md) for the checked-in provider helpers,
+RacingGame defaults, and the explicit `--repo` argument.
 Use built-in ImageGen first for Tripo references; stop if it is unavailable.
 No paid generation is authorized by repository setup or verification.
 Never read, print, commit, upload or bundle credentials. `/.secrets/` is ignored.

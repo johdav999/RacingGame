@@ -2,17 +2,17 @@
 
 ## Skills
 
-Repository copies:
+Use the shared `imagegen`, `tripo`, `elevenlabs`, and `mixamo` skills when available. The [project instructions](../AGENTS.md) cover engine integration. The checked-in Tripo and ElevenLabs scripts run on a clean checkout with or without a personal Codex installation.
 
-- `.agents/skills/tripo/SKILL.md`: ImageGen reference → Tripo image-to-3D.
-- `.agents/skills/elevenlabs/SKILL.md`: sound effects and looping ambience.
-- `.agents/skills/imagegen/SKILL.md`: reference-image creation.
-- `.agents/skills/engine-skill/SKILL.md`: WebEngine integration.
+| Task | Project entry point |
+| --- | --- |
+| Image reference | Use built-in ImageGen. Keep the selected image, prompt, and hash in `artifacts/model-input-images/`. |
+| Tripo generation | [Tripo CLI](../.agents/skills/tripo/scripts/tripo.py) caps the request at 20,000 triangles or 10,000 quads. Check the delivered geometry. |
+| Separate model parts | Use the same CLI's `segment --source-job <completed-job.json> --mode <simple/balanced/detailed> --output <new-dir>/model.glb --repo .`. The default mode is `balanced`. Resume the stage's existing job to continue a download. Check wheel/body splits, axle pivots, and materials. |
+| Sound effects and ambience | [ElevenLabs CLI](../.agents/skills/elevenlabs/scripts/elevenlabs.py) or [race audio generator](../scripts/generate-race-audio.py). |
+| Rigging and motion | Use supplied Mixamo animation or the catalog, then run the shared skill's `scripts/bind.py` and `scripts/validate.py` in Blender. |
 
-These were copied from Johan's central Codex skills on 2026-10-20. Provider
-helpers use Python's standard library. ImageGen's explicit API fallback has
-separate dependencies and authorization requirements; the built-in tool is preferred.
-Skill availability does not guarantee that a cloud host provides ImageGen.
+Use `--help` on each provider CLI for its commands. Both provider helpers use Python's standard library. The built-in image tool depends on the host. For an explicitly requested ImageGen API fallback, see the [CLI guide](../.agents/skills/imagegen/references/cli.md) and [CLI](../.agents/skills/imagegen/scripts/image_gen.py) for dependencies and credentials.
 
 ## Configure this computer
 
